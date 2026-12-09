@@ -1,48 +1,74 @@
-const express = require('express');
-const cors = require('cors');
-const app = express();
-app.use(cors());
-app.use(express.json());
-const PORT = 3000;
+const express = require('express')
+const cors = require('cors')
+const app = express()
 
+app.use(cors())
+app.use(express.json())
+
+// === DATA TUGAS 2 (GET) ===
 const dosen = [
-  { nama: "Sinta Soleha", bidang: "Jaringan Komputer", email: "sinta@kampus.ac.id" },
-  { nama: "Asyifah Lurianty", bidang: "Pemrograman", email: "asyifah@kampus.ac.id" },
-  { nama: "Annida Rahma", bidang: "Basis Data", email: "annida@kampus.ac.id" }
-];
+  { nama: 'Sinta Soleha', bidang: 'Rekayasa Perangkat Lunak', email: 'sinta@kampus.ac.id' },
+  { nama: 'Asyifah Lurianty', bidang: 'Jaringan Komputer', email: 'asyifah@kampus.ac.id' },
+  { nama: 'Annida Rahma', bidang: 'Basis Data', email: 'annida@kampus.ac.id' }
+]
+
 const berita = [
-  { judul: "Seminar Nasional IT", tanggal: "2026-12-01", isi: "Seminar tentang AI dan Jaringan." },
-  { judul: "Lomba Web Design", tanggal: "2026-12-05", isi: "Lomba untuk mahasiswa TRKJ." },
-  { judul: "Yudisium Periode Desember", tanggal: "2026-12-10", isi: "Yudisium di Aula." }
-];
+  { judul: 'Pendaftaran Proposal Dibuka', tanggal: '9 Des 2026', isi: 'Pendaftaran proposal Tugas Akhir periode Desember telah dibuka untuk mahasiswa TRKJ.' },
+  { judul: 'Jadwal Sidang Akhir', tanggal: '10 Des 2026', isi: 'Sidang akhir akan dilaksanakan mulai minggu depan. Segera lengkapi berkas.' },
+  { judul: 'Lowongan Magang Terbaru', tanggal: '11 Des 2026', isi: 'Ada 3 lowongan magang baru dari perusahaan mitra kampus. Cek di menu Karir.' }
+]
+
 const karir = [
-  { posisi: "IT Support", perusahaan: "PT Teknologi Jaya", lokasi: "Sorong", batas: "2026-12-31" },
-  { posisi: "Web Developer", perusahaan: "PT Kreatif Digital", lokasi: "Manokwari", batas: "2026-12-20" },
-  { posisi: "Network Engineer", perusahaan: "PT Jaringan Nusantara", lokasi: "Jayapura", batas: "2027-01-15" }
-];
-const pedoman = { isi: "Bimbingan minimal 8 kali, proposal max 30 halaman." };
-const yudisium = { jadwal: "20 Desember 2026", info: "Pakaian hitam putih, bawa KTM." };
+  { posisi: 'Frontend Developer', perusahaan: 'PT Teknologi Nusantara', lokasi: 'Sorong', batas: '31 Des 2026' },
+  { posisi: 'Backend Developer', perusahaan: 'PT Digital Papua', lokasi: 'Jayapura', batas: '5 Jan 2027' },
+  { posisi: 'IT Support', perusahaan: 'PT Sorong Jaya', lokasi: 'Sorong', batas: '15 Jan 2027' }
+]
 
-let pendaftaran = [];
+// GET - Tugas 2
+app.get('/api/dosen', (req, res) => res.json(dosen))
+app.get('/api/berita', (req, res) => res.json(berita))
+app.get('/api/karir', (req, res) => res.json(karir))
 
-app.get('/api/profil', (req,res)=>res.json({ prodi:"TRKJ", deskripsi:"Teknologi Rekayasa Komputer Jaringan" }));
-app.get('/api/dosen', (req,res)=>res.json(dosen));
-app.get('/api/berita', (req,res)=>res.json(berita));
-app.get('/api/karir', (req,res)=>res.json(karir));
-app.get('/api/pedoman', (req,res)=>res.json(pedoman));
-app.get('/api/yudisium', (req,res)=>res.json(yudisium));
+// === TUGAS 3: POST PENDAFTARAN ===
+let pendaftaranProposal = []
+let pendaftaranSidangAkhir = []
+let pendaftaranSidangTutup = []
 
-app.post('/api/pendaftaran/proposal', (req,res)=>{
-  pendaftaran.push({ jenis:'proposal', ...req.body });
-  res.json({ message:"Pendaftaran proposal berhasil!" });
-});
-app.post('/api/pendaftaran/sidang-akhir', (req,res)=>{
-  pendaftaran.push({ jenis:'sidang-akhir', ...req.body });
-  res.json({ message:"Pendaftaran sidang akhir berhasil!" });
-});
-app.post('/api/pendaftaran/sidang-tutup', (req,res)=>{
-  pendaftaran.push({ jenis:'sidang-tutup', ...req.body });
-  res.json({ message:"Pendaftaran sidang tutup berhasil!" });
-});
+// 1. POST Proposal
+app.post('/api/pendaftaran/proposal', (req, res) => {
+  const data = req.body
+  console.log('Proposal baru:', data)
+  pendaftaranProposal.push(data)
+  res.json({ message: 'Pendaftaran Proposal berhasil!' })
+})
 
-app.listen(PORT, ()=>console.log(`Backend jalan di http://localhost:${PORT}`));
+// 2. POST Sidang Akhir
+app.post('/api/pendaftaran/sidang-akhir', (req, res) => {
+  const data = req.body
+  console.log('Sidang Akhir baru:', data)
+  pendaftaranSidangAkhir.push(data)
+  res.json({ message: 'Pendaftaran Sidang Akhir berhasil!' })
+})
+
+// 3. POST Sidang Tutup
+app.post('/api/pendaftaran/sidang-tutup', (req, res) => {
+  const data = req.body
+  console.log('Sidang Tutup baru:', data)
+  pendaftaranSidangTutup.push(data)
+  res.json({ message: 'Pendaftaran Sidang Tutup berhasil!' })
+})
+
+// GET buat cek data yang masuk 
+app.get('/api/pendaftaran/proposal', (req, res) => res.json(pendaftaranProposal))
+app.get('/api/pendaftaran/sidang-akhir', (req, res) => res.json(pendaftaranSidangAkhir))
+app.get('/api/pendaftaran/sidang-tutup', (req, res) => res.json(pendaftaranSidangTutup))
+
+app.get('/', (req, res) => {
+  res.send('Backend KampusKu jalan! Buka frontend di http://localhost:5173')
+})
+
+// === JALANKAN SERVER ===
+const PORT = 3000
+app.listen(PORT, () => {
+  console.log(`Server jalan di http://localhost:${PORT}`)
+})
